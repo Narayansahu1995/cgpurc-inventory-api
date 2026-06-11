@@ -1,0 +1,27 @@
+{
+  "store incharge": [
+    "Overview",
+    "Stock Entries",
+    "Issued Items",
+    "Inventory Items",
+    "Employees",
+    "Sub-Categories",
+    "Categories",
+    "Requisitions"
+  ],
+  "accountant assistant": [
+    "Employees",
+    "Salary Management",
+    "Overview",
+    "Requisitions"
+  ],
+  "data entry operator": [
+    "Overview",
+    "Brochure Entry",
+    "Requisitions"
+  ],
+  "employee": [
+    "Overview",
+    "Requisitions"
+  ]
+}
