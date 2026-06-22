@@ -35,13 +35,13 @@ export class EmployeeController {
   }
 
   @Get()
-  @Roles('admin', 'store incharge', 'accountant assistant')
+  @Roles('admin', 'store incharge', 'accountant assistant', 'data entry operator', 'employee')
   findAll() {
     return this.employeeService.findAll();
   }
 
   @Get(':id')
-  @Roles('admin', 'store incharge', 'accountant assistant')
+  @Roles('admin', 'store incharge', 'accountant assistant', 'data entry operator', 'employee')
   findOne(@Param('id') id: string) {
     return this.employeeService.findOne(+id);
   }

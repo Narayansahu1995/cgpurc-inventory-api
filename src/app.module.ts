@@ -9,6 +9,7 @@ import { StockModule } from './stock/stock.module';
 import { IssueModule } from './issue/issue.module';
 import { AuthModule } from './auth/auth.module';
 import { RequisitionModule } from './requisition/requisition.module';
+import { SalaryModule } from './salary/salary.module';
 import { RateLimitGuard } from './auth/guards/rate-limit.guard';
 
 @Module({
@@ -32,6 +33,7 @@ import { RateLimitGuard } from './auth/guards/rate-limit.guard';
     IssueModule,
     AuthModule,
     RequisitionModule,
+    SalaryModule,
   ],
   providers: [
     // 🛡️ Global Rate Limiter protecting all REST endpoints!
@@ -41,4 +43,4 @@ import { RateLimitGuard } from './auth/guards/rate-limit.guard';
     },
   ],
 })
-export class AppModule {}
+export class AppModule { }

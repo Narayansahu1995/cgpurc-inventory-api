@@ -15,7 +15,7 @@ export class RequisitionService {
     private requisitionItemRepository: Repository<RequisitionItem>,
     @InjectRepository(Item)
     private itemRepository: Repository<Item>,
-  ) {}
+  ) { }
 
   async create(createDto: CreateRequisitionDto, userId: number, userRole: string, userEmployeeId?: number | null) {
     const { items, ...requisitionData } = createDto;
