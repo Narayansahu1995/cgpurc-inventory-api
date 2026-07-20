@@ -32,6 +32,12 @@ export class StockEntry {
   @Column({ nullable: true, type: 'varchar', length: 255 })
   vendor_name: string | undefined;
 
+  @Column({ nullable: true, type: 'varchar', length: 100 })
+  invoice_number: string | undefined;
+
+  @Column({ nullable: true, type: 'varchar', length: 50 })
+  entry_date: string | undefined;
+
   @CreateDateColumn()
   created_at: Date | undefined;
 

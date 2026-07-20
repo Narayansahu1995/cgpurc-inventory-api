@@ -27,6 +27,9 @@ export class Employee {
   @Column({ type: 'varchar', length: 255, nullable: true, unique: true })
   mobile: string | undefined;
 
+  @Column({ type: 'varchar', length: 255, nullable: true, unique: true })
+  email: string | null | undefined;
+
   @Column({ type: 'varchar', length: 255, unique: true, nullable: true })
   username: string | null | undefined;
 

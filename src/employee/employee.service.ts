@@ -93,6 +93,9 @@ export class EmployeeService {
     const existingMobiles = new Set(
       allEmployees.map((e) => e.mobile).filter(Boolean),
     );
+    const existingEmails = new Set(
+      allEmployees.map((e) => e.email?.toLowerCase().trim()).filter(Boolean),
+    );
 
     for (const dto of createEmployeeDtos) {
       try {
@@ -107,16 +110,27 @@ export class EmployeeService {
           }
         }
 
+        if (dto.email) {
+          const emailStr = String(dto.email).toLowerCase().trim();
+          if (emailStr && existingEmails.has(emailStr)) {
+            throw new Error(`Email address '${emailStr}' already exists.`);
+          }
+        }
+
         const employeeCode = `EMP-${nextNumber++}`;
         const employee = this.employeeRepository.create({
           ...dto,
           employee_code: employeeCode,
           mobile: dto.mobile ? String(dto.mobile).trim() : undefined,
+          email: dto.email ? String(dto.email).trim() : undefined,
         });
 
         const saved = await this.employeeRepository.save(employee);
         if (saved.mobile) {
           existingMobiles.add(saved.mobile);
+        }
+        if (saved.email) {
+          existingEmails.add(saved.email.toLowerCase().trim());
         }
         results.push(saved);
       } catch (err: any) {
@@ -207,6 +221,7 @@ export class EmployeeService {
     if ('department' in updateEmployeeDto) employee.department = updateEmployeeDto.department;
     if ('designation' in updateEmployeeDto) employee.designation = updateEmployeeDto.designation;
     if ('mobile' in updateEmployeeDto) employee.mobile = updateEmployeeDto.mobile;
+    if ('email' in updateEmployeeDto) employee.email = updateEmployeeDto.email ? updateEmployeeDto.email.trim() : null;
 
     return this.employeeRepository.save(employee) as any;
   }

@@ -7,18 +7,19 @@
     "Employees",
     "Sub-Categories",
     "Categories",
-    "Requisitions"
+    "Requisitions",
+    "Bills & Invoices"
   ],
   "accountant assistant": [
     "Employees",
     "Salary Management",
-    "Overview",
-    "Requisitions"
+    "Requisitions",
+    "Overview"
   ],
   "data entry operator": [
     "Overview",
-    "Brochure Entry",
-    "Requisitions"
+    "Requisitions",
+    "Brochure Entry"
   ],
   "employee": [
     "Overview",

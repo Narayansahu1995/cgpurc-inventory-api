@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Query, Req } from '@nestjs/common';
 import { IssueService } from './issue.service';
 import { CreateIssueTransactionDto } from './dto/create-issue-transaction.dto';
 import { UpdateIssueTransactionDto } from './dto/update-issue.dto';
@@ -13,13 +13,14 @@ export class IssueController {
   constructor(private readonly issueService: IssueService) {}
 
   @Post()
-  create(@Body() createIssueDto: CreateIssueTransactionDto) {
-    return this.issueService.create(createIssueDto);
+  create(@Body() createIssueDto: CreateIssueTransactionDto, @Req() req: any) {
+    const issuedBy = req.user?.employee_id;
+    return this.issueService.create(createIssueDto, issuedBy);
   }
 
   @Get()
-  findAll() {
-    return this.issueService.findAll();
+  findAll(@Query('search') search?: string) {
+    return this.issueService.findAll(search);
   }
 
   @Get(':id')

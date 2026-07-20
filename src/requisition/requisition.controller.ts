@@ -48,7 +48,8 @@ export class RequisitionController {
   updateStatus(
     @Param('id') id: string,
     @Body('status') status: RequisitionStatus,
+    @Body('remarks') remarks?: string,
   ) {
-    return this.requisitionService.updateStatus(+id, status);
+    return this.requisitionService.updateStatus(+id, status, remarks);
   }
 }

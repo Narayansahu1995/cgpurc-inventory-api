@@ -65,6 +65,15 @@ export class ItemService {
           subCategory = await this.subCategoryRepository.save(subCategory);
         }
 
+        // Normalize asset_type ('permanent' vs 'temporary')
+        let rawAssetType = itemData.asset_type ? String(itemData.asset_type).trim().toLowerCase() : '';
+        let asset_type = 'permanent';
+        if (rawAssetType.includes('temp') || rawAssetType.includes('temprory')) {
+          asset_type = 'temporary';
+        } else if (rawAssetType.includes('perm')) {
+          asset_type = 'permanent';
+        }
+
         // 3. Resolve Item (check duplicates)
         const existingItem = await this.itemRepository.findOne({
           where: {
@@ -79,6 +88,7 @@ export class ItemService {
           existingItem.current_stock = (existingItem.current_stock || 0) + (Number(itemData.current_stock) || 0);
           if (itemData.unit) existingItem.unit = itemData.unit;
           if (itemData.description) existingItem.description = itemData.description;
+          if (itemData.asset_type) existingItem.asset_type = asset_type;
           await this.itemRepository.save(existingItem);
           results.successCount++;
           results.details.push({
@@ -96,6 +106,7 @@ export class ItemService {
             current_stock: Number(itemData.current_stock) || 0,
             minimum_stock: Number(itemData.minimum_stock) || 0,
             description: itemData.description || '',
+            asset_type,
           });
           await this.itemRepository.save(newItem);
           results.successCount++;

@@ -20,7 +20,7 @@ export class IssueService {
     private inventoryItemRepository: Repository<Item>,
   ) {}
 
-  async create(createIssueDto: CreateIssueTransactionDto) {
+  async create(createIssueDto: CreateIssueTransactionDto, issuedBy?: number) {
     const { items, ...transactionData } = createIssueDto;
 
     const itemIds = items?.map((item) => item.item_id) ?? [];
@@ -39,7 +39,10 @@ export class IssueService {
     }
 
     return await this.transactionRepository.manager.transaction(async (manager) => {
-      const transaction = manager.create(IssueTransaction, transactionData);
+      const transaction = manager.create(IssueTransaction, {
+        ...transactionData,
+        issued_by: createIssueDto.issued_by ?? issuedBy,
+      });
       const savedTransaction = await manager.save(transaction);
 
       if (items && items.length > 0) {
@@ -83,16 +86,30 @@ export class IssueService {
     });
   }
 
-  findAll() {
+  findAll(search?: string) {
+    if (search) {
+      const searchPattern = `%${search}%`;
+      return this.transactionRepository.createQueryBuilder('transaction')
+        .leftJoinAndSelect('transaction.employee', 'employee')
+        .leftJoinAndSelect('transaction.issuer', 'issuer')
+        .leftJoinAndSelect('transaction.items', 'items')
+        .leftJoinAndSelect('items.item', 'item')
+        .where('employee.name LIKE :search', { search: searchPattern })
+        .orWhere('employee.employee_code LIKE :search', { search: searchPattern })
+        .orWhere('item.item_name LIKE :search', { search: searchPattern })
+        .orderBy('transaction.id', 'DESC')
+        .getMany();
+    }
     return this.transactionRepository.find({
-      relations: { employee: true, items: { item: true } },
+      relations: { employee: true, issuer: true, items: { item: true } },
+      order: { id: 'DESC' },
     });
   }
 
   findOne(id: number) {
     return this.transactionRepository.findOne({
       where: { id },
-      relations: { employee: true, items: { item: true } },
+      relations: { employee: true, issuer: true, items: { item: true } },
     });
   }
 

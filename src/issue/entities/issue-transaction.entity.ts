@@ -26,6 +26,12 @@ export class IssueTransaction {
     type: 'int',
     nullable: true,
   })
+  issued_by: number | null | undefined;
+
+  @Column({
+    type: 'int',
+    nullable: true,
+  })
   requisition_id: number | null | undefined;
 
   @Column({
@@ -45,6 +51,12 @@ export class IssueTransaction {
     name: 'employee_id',
   })
   employee: Employee | undefined;
+
+  @ManyToOne(() => Employee)
+  @JoinColumn({
+    name: 'issued_by',
+  })
+  issuer: Employee | null | undefined;
 
   @OneToMany(
     () => IssueItem,

@@ -20,6 +20,10 @@ export class CreateIssueTransactionDto {
 
   @IsOptional()
   @IsInt()
+  issued_by?: number;
+
+  @IsOptional()
+  @IsInt()
   requisition_id?: number;
 
   @IsDateString()

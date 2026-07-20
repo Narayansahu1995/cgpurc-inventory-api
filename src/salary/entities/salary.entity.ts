@@ -52,7 +52,7 @@ export class Salary {
   @Column({ type: 'int', default: 46, name: 'da_rate' })
   da_rate: number | undefined;
 
-  @Column({ type: 'varchar', length: 255, default: 'HRA (9% of 7th Pay)', name: 'hra_label' })
+  @Column({ type: 'varchar', length: 255, default: 'HRA (10% of 7th Pay)', name: 'hra_label' })
   hra_label: string | undefined;
 
   // Deductions

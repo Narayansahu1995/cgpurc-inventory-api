@@ -37,6 +37,9 @@ export class Item {
   @Column({ type: 'text', nullable: true })
   description: string | undefined;
 
+  @Column({ type: 'varchar', length: 50, nullable: true, default: 'permanent' })
+  asset_type: string | undefined;
+
   @ManyToOne(
     () => Category,
     (category) => category.items,

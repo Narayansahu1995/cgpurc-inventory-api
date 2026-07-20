@@ -36,6 +36,8 @@ export class StockService {
         const quantity = Number(entryData.quantity) || 0;
         const purchasePrice = entryData.purchase_price !== undefined ? Number(entryData.purchase_price) : undefined;
         const vendorName = entryData.vendor_name?.trim();
+        const invoiceNumber = entryData.invoice_number?.trim();
+        const entryDate = entryData.entry_date?.trim() || entryData.date?.trim() || new Date().toISOString().split('T')[0];
 
         if (!catName || !subCatName || !itemName) {
           throw new Error('Category name, Sub-category name, and Item name are required.');
@@ -104,6 +106,8 @@ export class StockService {
           quantity,
           purchase_price: purchasePrice,
           vendor_name: vendorName || '',
+          invoice_number: invoiceNumber || '',
+          entry_date: entryDate,
         });
         await this.stockRepository.save(stockEntry);
 
@@ -146,6 +150,8 @@ export class StockService {
       quantity,
       purchase_price: createStockDto.purchase_price,
       vendor_name: createStockDto.vendor_name,
+      invoice_number: createStockDto.invoice_number,
+      entry_date: createStockDto.entry_date || new Date().toISOString().split('T')[0],
     });
 
     const savedStockEntry = await this.stockRepository.save(stockEntry);
